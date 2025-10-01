@@ -9,9 +9,18 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@ai-sdk/google": "^2.0.17",
+    "@ai-sdk/openai": "^2.0.42",
+    "@ai-sdk/react": "^2.0.59",
+    "@types/puppeteer": "^7.0.4",
+    "ai": "^5.0.59",
+    "next": "15.5.4",
+    "playwright": "^1.55.1",
+    "puppeteer": "^24.22.3",
+    "puppeteer-core": "^24.22.3",
     "react": "19.1.0",
     "react-dom": "19.1.0",
-    "next": "15.5.4"
+    "zod": "^4.1.11"
   },
   "devDependencies": {
     "typescript": "^5",

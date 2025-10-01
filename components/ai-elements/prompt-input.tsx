@@ -24,10 +24,7 @@ export function Input({ onSubmit, children, className, ...props }: InputProps) {
   );
 }
 
-interface PromptInputTextareaProps
-  extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
-  // Additional props can be added here if needed
-}
+type PromptInputTextareaProps = React.TextareaHTMLAttributes<HTMLTextAreaElement>
 
 export function PromptInputTextarea({
   className,

@@ -24,6 +24,8 @@ export default function WebDesignGenerator() {
   const [isGenerating, setIsGenerating] = useState(false);
   const [sourceUrl, setSourceUrl] = useState<string | null>(null);
   const [hasScreenshot, setHasScreenshot] = useState(false);
+  const [generatedHtml, setGeneratedHtml] = useState<string>("");
+  const [showCode, setShowCode] = useState(false);
 
   const detectUrl = (text: string): string | null => {
     const urlRegex = /(https?:\/\/[^\s]+)/g;
@@ -64,6 +66,7 @@ export default function WebDesignGenerator() {
         setPreviewUrl(data.demo || "");
         setSourceUrl(data.sourceUrl || null);
         setHasScreenshot(data.hasScreenshot || false);
+        setGeneratedHtml(data.html || "");
         console.log("Generation finished:", data);
       }
     } catch (error) {
@@ -95,68 +98,116 @@ export default function WebDesignGenerator() {
           </div>
         ) : previewUrl ? (
           <div className="h-full">
-            {sourceUrl && (
-              <div className="mb-2 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
-                <div className="flex items-center gap-2 text-sm">
-                  <div className="flex items-center gap-1">
-                    {hasScreenshot ? (
-                      <svg
-                        className="h-4 w-4 text-green-600"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"
-                        />
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"
-                        />
-                      </svg>
-                    ) : (
-                      <svg
-                        className="h-4 w-4 text-gray-500"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
-                        />
-                      </svg>
-                    )}
-                    <span className="font-medium text-blue-700 dark:text-blue-300">
-                      {hasScreenshot
-                        ? "Generated from visual analysis"
-                        : "Generated from content analysis"}
+            <div className="mb-2 flex justify-between items-center">
+              {sourceUrl ? (
+                <div className="p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800 flex-1 mr-2">
+                  <div className="flex items-center gap-2 text-sm">
+                    <div className="flex items-center gap-1">
+                      {hasScreenshot ? (
+                        <svg
+                          className="h-4 w-4 text-green-600"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"
+                          />
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"
+                          />
+                        </svg>
+                      ) : (
+                        <svg
+                          className="h-4 w-4 text-gray-500"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                          />
+                        </svg>
+                      )}
+                      <span className="font-medium text-blue-700 dark:text-blue-300">
+                        {hasScreenshot
+                          ? "Generated from visual analysis"
+                          : "Generated from content analysis"}
+                      </span>
+                    </div>
+                    <span className="text-gray-600 dark:text-gray-400">•</span>
+                    <span className="text-blue-600 dark:text-blue-400">
+                      Source: {sourceUrl}
                     </span>
                   </div>
-                  <span className="text-gray-600 dark:text-gray-400">•</span>
-                  <span className="text-blue-600 dark:text-blue-400">
-                    Source: {sourceUrl}
-                  </span>
+                </div>
+              ) : (
+                <div className="flex-1"></div>
+              )}
+              <button
+                onClick={() => setShowCode(!showCode)}
+                className="text-sm px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-md transition-colors flex items-center gap-1"
+              >
+                <svg
+                  className="h-4 w-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"
+                  />
+                </svg>
+                {showCode ? "Show Preview" : "View Code"}
+              </button>
+            </div>
+
+            {showCode ? (
+              <div className="h-full border rounded-lg bg-gray-900 text-green-400 font-mono text-sm overflow-auto">
+                <div className="p-4">
+                  <div className="flex items-center justify-between mb-4 border-b border-gray-700 pb-2">
+                    <span className="text-gray-300 font-semibold">
+                      Generated HTML
+                    </span>
+                    <button
+                      onClick={() => {
+                        navigator.clipboard.writeText(generatedHtml);
+                        alert("HTML copied to clipboard!");
+                      }}
+                      className="text-xs px-2 py-1 bg-gray-700 hover:bg-gray-600 text-white rounded transition-colors"
+                    >
+                      Copy Code
+                    </button>
+                  </div>
+                  <pre className="whitespace-pre-wrap break-all text-xs leading-relaxed">
+                    {generatedHtml}
+                  </pre>
                 </div>
               </div>
+            ) : (
+              <WebPreview defaultUrl={previewUrl} className="h-full">
+                <WebPreviewNavigation>
+                  <WebPreviewBackButton />
+                  <WebPreviewForwardButton />
+                  <WebPreviewRefreshButton />
+                  <WebPreviewUrl />
+                  <WebPreviewFullScreenButton />
+                </WebPreviewNavigation>
+                <WebPreviewBody src={previewUrl} />
+              </WebPreview>
             )}
-            <WebPreview defaultUrl={previewUrl} className="h-full">
-              <WebPreviewNavigation>
-                <WebPreviewBackButton />
-                <WebPreviewForwardButton />
-                <WebPreviewRefreshButton />
-                <WebPreviewUrl />
-                <WebPreviewFullScreenButton />
-              </WebPreviewNavigation>
-              <WebPreviewBody src={previewUrl} />
-            </WebPreview>
           </div>
         ) : (
           <div className="flex items-center justify-center h-full border rounded-lg bg-gray-50 dark:bg-gray-900 text-gray-500 dark:text-gray-400">
